@@ -813,8 +813,11 @@ This function waits for any pending CUDA operations on cuda stream provided by :
       .def("get_parts", &RenderShape::getParts)
       .def("clone", &RenderShape::clone);
 
-  PyRenderShapePrimitive.def_property_readonly("vertices", &RenderShapePrimitive::getVertices)
-      .def("get_vertices", &RenderShapePrimitive::getVertices)
+  PyRenderShapePrimitive
+      .def_property_readonly("vertices", &RenderShapePrimitive::getVertices,
+                             "mesh vertices before the shape's scale is applied (unit box/sphere)")
+      .def("get_vertices", &RenderShapePrimitive::getVertices,
+           "mesh vertices before the shape's scale is applied (unit box/sphere)")
       .def_property_readonly("triangles", &RenderShapePrimitive::getTriangles)
       .def("get_triangles", &RenderShapePrimitive::getTriangles)
       .def_property_readonly("vertex_normal", &RenderShapePrimitive::getNormal)
