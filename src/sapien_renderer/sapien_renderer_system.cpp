@@ -42,7 +42,9 @@ std::shared_ptr<SapienRenderEngine> SapienRenderEngine::Get(std::shared_ptr<Devi
   if ((engine = gEngine.lock())) {
     if (device && engine->mDevice != device) {
       throw std::runtime_error("failed to create renderer on device \"" + device->getAlias() +
-                               "\": current SAPIEN version only supports single-GPU rendering.");
+                               "\": the renderer is already initialized on device \"" +
+                               engine->mDevice->getAlias() +
+                               "\"; only one render device can be used at a time.");
     }
     return engine;
   }
