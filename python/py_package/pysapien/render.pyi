@@ -567,7 +567,9 @@ class RenderShapePrimitive(RenderShape):
     def get_vertex_uv(self) -> typing.Annotated[numpy.typing.NDArray[numpy.float32], "[m, 2]"]:
         ...
     def get_vertices(self) -> typing.Annotated[numpy.typing.NDArray[numpy.float32], "[m, 3]"]:
-        ...
+        """
+        Unscaled mesh vertices. Note capsule radius and half lengths are not scale factors
+        """
     @property
     def triangles(self) -> typing.Annotated[numpy.typing.NDArray[numpy.uint32], "[m, 3]"]:
         ...
@@ -579,7 +581,9 @@ class RenderShapePrimitive(RenderShape):
         ...
     @property
     def vertices(self) -> typing.Annotated[numpy.typing.NDArray[numpy.float32], "[m, 3]"]:
-        ...
+        """
+        Unscaled mesh vertices. Note capsule radius and half lengths are not scale factors
+        """
 class RenderShapeSphere(RenderShapePrimitive):
     @staticmethod
     def _pybind11_conduit_v1_(*args, **kwargs):
