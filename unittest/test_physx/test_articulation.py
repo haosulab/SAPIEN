@@ -1,4 +1,7 @@
 import os
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -71,6 +74,85 @@ class TestArticulation(unittest.TestCase):
         q = [0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.3, 0.4, 0.5]
         robot.set_qf(q)
         self.assertTrue(np.allclose(robot.get_qf(), q))
+
+    def test_urdf_loader_utf8(self):
+        scene = sapien.Scene()
+        loader = scene.create_urdf_loader()
+        assets = Path(__file__).resolve().parent.parent / "assets"
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmpdir = Path(tmpdir)
+            urdf_path = tmpdir / "movo_utf8.urdf"
+            srdf_path = tmpdir / "movo_utf8.srdf"
+
+            urdf = (assets / "movo_simple.urdf").read_text(encoding="utf-8")
+            urdf_path.write_text(
+                urdf.replace(
+                    "<robot",
+                    "<!-- UTF-8 注释: 非 ASCII 字符 -->\n<robot",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            srdf_path.write_text(
+                '<?xml version="1.0"?>\n'
+                "<!-- UTF-8 注释: 非 ASCII 字符 -->\n"
+                '<robot name="movo">\n'
+                '  <disable_collisions link1="base_link" '
+                'link2="base_chassis_link" reason="Default"/>\n'
+                "</robot>\n",
+                encoding="utf-8",
+            )
+
+            articulation_builders, _, _ = loader.parse(
+                str(urdf_path), str(srdf_path)
+            )
+            self.assertEqual(len(articulation_builders), 1)
+            self.assertEqual(
+                loader.ignore_pairs,
+                [{"base_link", "base_chassis_link"}],
+            )
+
+            # Force a non-UTF-8 default encoding so this test fails before the
+            # fix even when the test runner itself uses UTF-8.
+            env = os.environ.copy()
+            env["PYTHONUTF8"] = "0"
+            env["PYTHONCOERCECLOCALE"] = "0"
+            env["LC_ALL"] = "C"
+            env["LANG"] = "C"
+            env["PYTHONIOENCODING"] = "utf-8"
+            child_code = (
+                "import sys\n"
+                "import sapien\n"
+                "urdf_path, srdf_path = sys.argv[1:3]\n"
+                "scene = sapien.Scene()\n"
+                "loader = scene.create_urdf_loader()\n"
+                "builders, _, _ = loader.parse(urdf_path, srdf_path)\n"
+                "assert len(builders) == 1\n"
+                "assert loader.ignore_pairs == "
+                "[{'base_link', 'base_chassis_link'}], loader.ignore_pairs\n"
+            )
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-c",
+                    child_code,
+                    str(urdf_path),
+                    str(srdf_path),
+                ],
+                cwd=Path(__file__).resolve().parent.parent,
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            self.assertEqual(
+                result.returncode,
+                0,
+                f"non-UTF-8 child failed:\nstdout:\n{result.stdout}\n"
+                f"stderr:\n{result.stderr}",
+            )
 
     def test_kinematics_dynamics(self):
         scene = sapien.Scene()
