@@ -60,6 +60,12 @@ def _try_very_hard_to_find_file(filename, urdf_dir, package_dir=None):
 
 
 class URDFLoader:
+    """Load URDF models with configurable scaling of linear dimensions.
+
+    Mimic relations use scaled prismatic positions, while revolute and
+    continuous joint angles remain unscaled.
+    """
+
     def __init__(self):
         self.fix_root_link = True
 
@@ -577,12 +583,17 @@ class URDFLoader:
                     raise Exception("URDF planner joint is not supported")
 
                 if joint.mimic is not None:
+                    position_scale = self.scale if joint.joint_type == "prismatic" else 1.0
+                    reference_joint = self.name2joint[joint.mimic.joint]
+                    reference_scale = (
+                        self.scale if reference_joint.joint_type == "prismatic" else 1.0
+                    )
                     builder.mimic_joint_records.append(
                         MimicJointRecord(
                             joint.name,
                             joint.mimic.joint,
-                            joint.mimic.multiplier,
-                            joint.mimic.offset,
+                            joint.mimic.multiplier * position_scale / reference_scale,
+                            joint.mimic.offset * position_scale,
                         )
                     )
 
@@ -636,6 +647,7 @@ class URDFLoader:
         joints = robot.joints
 
         self.name2link = dict(zip([link.name for link in links], links))
+        self.name2joint = {joint.name: joint for joint in joints}
 
         self.link2child_joints = dict()
         for l in links:
