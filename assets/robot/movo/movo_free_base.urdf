@@ -752,7 +752,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="0.009127"/>
       <origin xyz="-0.016752 -0.013874 0.0"/>
-      <inertia ixx="0.000002" ixy="0.000001" ixz="0.000000" iyx="0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000002"/>
+      <inertia ixx="0.000002222" ixy="-0.000000613" ixz="0" iyy="0.000001416" iyz="0" izz="0.000002302"/>
     </inertial>
   </link>
   <gazebo reference="right_gripper_finger1_knuckle_link">
@@ -786,7 +786,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="0.009127"/>
       <origin xyz="-0.016752 -0.013874 0.0"/>
-      <inertia ixx="0.000002" ixy="0.000001" ixz="0.000000" iyx="0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000002"/>
+      <inertia ixx="0.000002222" ixy="-0.000000613" ixz="0" iyy="0.000001416" iyz="0" izz="0.000002302"/>
     </inertial>
   </link>
   <gazebo reference="right_gripper_finger2_knuckle_link">
@@ -820,7 +820,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="0.009127"/>
       <origin xyz="-0.016752 -0.013874 0.0"/>
-      <inertia ixx="0.000002" ixy="0.000001" ixz="0.000000" iyx="0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000002"/>
+      <inertia ixx="0.000002222" ixy="-0.000000613" ixz="0" iyy="0.000001416" iyz="0" izz="0.000002302"/>
     </inertial>
   </link>
   <gazebo reference="right_gripper_finger3_knuckle_link">
@@ -851,7 +851,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="0.012690"/>
       <origin xyz="-0.011926 -0.009701 0.0"/>
-      <inertia ixx="0.000002" ixy="0.000001" ixz="0.000000" iyx="0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000002"/>
+      <inertia ixx="0.000001904" ixy="-0.000000922" ixz="0" iyy="0.000001334" iyz="0" izz="0.000002435"/>
     </inertial>
   </link>
   <gazebo reference="right_gripper_finger1_finger_tip_link">
@@ -882,7 +882,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="0.012690"/>
       <origin xyz="-0.011926 -0.009701 0.0"/>
-      <inertia ixx="0.000002" ixy="0.000001" ixz="0.000000" iyx="0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000002"/>
+      <inertia ixx="0.000001904" ixy="-0.000000922" ixz="0" iyy="0.000001334" iyz="0" izz="0.000002435"/>
     </inertial>
   </link>
   <gazebo reference="right_gripper_finger2_finger_tip_link">
@@ -913,7 +913,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="0.012690"/>
       <origin xyz="-0.011926 -0.009701 0.0"/>
-      <inertia ixx="0.000002" ixy="0.000001" ixz="0.000000" iyx="0.000001" iyy="0.000001" iyz="0.000000" izx="0.000000" izy="0.000000" izz="0.000002"/>
+      <inertia ixx="0.000001904" ixy="-0.000000922" ixz="0" iyy="0.000001334" iyz="0" izz="0.000002435"/>
     </inertial>
   </link>
   <gazebo reference="right_gripper_finger3_finger_tip_link">
