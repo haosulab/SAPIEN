@@ -404,9 +404,9 @@
   </joint>
   <link name="r_gripper_finger_link">
     <inertial>
-      <origin rpy="0 0 0" xyz="-0.01 0 0"/>
+      <origin rpy="0 0 0" xyz="0.00091 -0.008575 0"/>
       <mass value="0.0798"/>
-      <inertia ixx="0.002" ixy="0" ixz="0.0002" iyy="0" iyz="0" izz="0.0002"/>
+      <inertia ixx="0.000005841" ixy="0" ixz="0" iyy="0.000028302" iyz="0" izz="0.000025127"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 0.101425 0"/>
@@ -434,9 +434,9 @@
   </joint>
   <link name="l_gripper_finger_link">
     <inertial>
-      <origin rpy="0 0 0" xyz="-0.01 0 0"/>
+      <origin rpy="0 0 0" xyz="0.00091 0.008575 0"/>
       <mass value="0.0798"/>
-      <inertia ixx="0.002" ixy="0" ixz="0.0002" iyy="0" iyz="0" izz="0.0002"/>
+      <inertia ixx="0.000005841" ixy="0" ixz="0" iyy="0.000028302" iyz="0" izz="0.000025127"/>
     </inertial>
     <visual>
       <origin rpy="0 0 0" xyz="0 -0.101425 0"/>
