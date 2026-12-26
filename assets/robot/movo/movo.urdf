@@ -270,7 +270,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <inertial>
       <mass value="1.4"/>
       <origin xyz="-0.000036 0.021015 -0.052191"/>
-      <inertia ixx="0.0006835" ixy="-0.000042" ixz="0.000010" iyx="-0.000042" iyy="0.001197" iyz="0.000006" izx="0.000010" izy="0.000006" izz="0.007020"/>
+      <inertia ixx="0.006835" ixy="-0.000042" ixz="0.000010" iyy="0.001197" iyz="0.000006" izz="0.007020"/>
     </inertial>
     <visual>
       <geometry>
